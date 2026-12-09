@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>יום טיול בפוג'י</title>
+<meta name="claude:search" content="דף נחיתה בעברית ליום טיול מודרך מטוקיו אל הר פוג׳י ואזור חמשת האגמים באביב. המבקר בוחר אחד מחמישה תאריכים, ממלא טופס הרשמה קצר עם שם, טלפון ומספר משתתפים, וקורא על מסלול היום לבהיר ולמעונן. עיצוב שחר סגול ובורדו עם איור של הר פוג׳י, פגודה ואגם.">
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&display=swap">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1065273959430985');
+fbq('track','PageView');
+</script>
+<style>
+/* VOICE: חם, אישי, של חבר שגר ביפן ולוקח אתכם ליום הכי יפה בטיול
+   IDEA: גלויה של שחר מעל הפוג'י, ובהמשך כרטיס יום מסודר לפי שעות
+   PICTURE: איור שכבות של הר פוג'י עם כיפת שלג, שמש עולה, פגודה אדומה ואגם משקף
+   COLOUR and TYPE: צבעי המותג של ימאטו (שזיף, בורדו, זהב) כשמי שחר; פרנק רוהל לכותרות, אסיסטנט לטקסט
+   LAYOUT: עמודת נייד אחת, ראש כהה עם האיור, ציר זמן של היום, הצעה, שאלות, פס הזמנה דביק */
+:root{
+  --plum:#553052; --plum-deep:#2E1A2D; --wine:#8A2444; --wine-hi:#A12E52;
+  --sakura:#F2D3E1; --gold:#E7B84B; --wa:#1F8A5B;
+  --bg:#FCF8FA; --surface:#FFFFFF; --ink:#2B1E2A; --muted:#6E5D6B; --line:#EBDDE5;
+  --on-dark:#FBF2F6; --on-dark-muted:#D7BFCD;
+  --display:"Frank Ruhl Libre","Times New Roman",serif;
+  --body:"Assistant","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A1119; --surface:#251923; --ink:#F6ECF2; --muted:#BFA9B8; --line:#3A2937;
+  --sakura:#4A2A3F; --plum-deep:#120A11; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A1119; --surface:#251923; --ink:#F6ECF2; --muted:#BFA9B8; --line:#3A2937;
+  --sakura:#4A2A3F; --plum-deep:#120A11; color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;direction:rtl;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--plum-deep)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+a{color:inherit}
+.in{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+
+/* ראש הדף */
+.hero{background:var(--plum-deep);color:var(--on-dark);position:relative;overflow:hidden}
+.hero .top{position:relative;z-index:2;padding-top:22px}
+.logo{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px}
+.logo img{height:30px;display:block}
+.scene{display:block;width:100%;height:auto;max-height:460px;margin-top:-30px}
+.hero .copy{position:relative;z-index:2;padding-bottom:44px;margin-top:-6px}
+.eyebrow{font-weight:700;color:var(--gold);font-size:15px}
+.hero h1{font-size:clamp(34px,8.5vw,54px);font-weight:900;margin-top:6px}
+.lede{margin:14px 0 0;color:var(--on-dark-muted);font-size:18px;max-width:34em}
+.lede b{color:var(--on-dark)}
+
+.ctas{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;font-weight:800;font-size:19px;text-decoration:none;padding:12px 20px;transition:transform .15s,background .15s}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn-buy{background:var(--wine);color:#fff;box-shadow:0 10px 26px rgba(138,36,68,.4)}
+.btn-buy:hover{background:var(--wine-hi);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--on-dark);border:2px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--gold)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:center;margin-top:4px;color:var(--on-dark-muted);font-size:15px}
+.price b{color:var(--on-dark);font-size:20px;white-space:nowrap}
+
+/* מספרים */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px;position:relative;z-index:3}
+.stat{background:var(--surface);padding:16px 12px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:30px;font-weight:900;color:var(--wine);line-height:1.1;white-space:nowrap}
+.stat span{color:var(--muted);font-size:15px}
+@media (min-width:620px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.kicker{color:var(--wine);font-weight:800;font-size:15px}
+.dark .kicker{color:var(--gold)}
+h2{font-size:clamp(28px,6.5vw,40px);font-weight:900;margin-top:6px}
+.sub{color:var(--muted);margin:12px 0 0}
+
+/* למה איתנו */
+.whys{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.whys li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.whys .ic{width:44px;height:44px;border-radius:12px;background:var(--sakura);display:grid;place-items:center}
+.whys .ic svg{width:24px;height:24px;stroke:var(--wine);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.whys b{display:block;font-size:18px}
+.whys p{margin:2px 0 0;color:var(--muted);font-size:16px}
+
+/* ציר הזמן */
+.day{list-style:none;padding:0;margin:28px 0 0;position:relative}
+.day::before{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:74px;width:2px;background:linear-gradient(var(--gold),var(--wine))}
+.day li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:28px;padding-bottom:22px;position:relative}
+.day time{font-family:var(--display);font-weight:900;font-size:21px;color:var(--wine);text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.day li::after{content:"";position:absolute;inset-inline-start:69px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--wine)}
+.day h3{font-size:21px;font-weight:700}
+.day .jp{color:var(--muted);font-size:14px}
+.day p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.day .tip{display:block;margin-top:8px;background:var(--sakura);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px}
+.day .tip b{color:var(--wine)}
+.note{font-size:14px;color:var(--muted);margin-top:4px;border-top:1px dashed var(--line);padding-top:12px}
+
+/* עונות */
+.seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.season{border-radius:16px;padding:16px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.season b{font-family:var(--display);font-size:22px}
+.season span{font-size:15px;opacity:.92;line-height:1.45}
+@media (min-width:620px){.seasons{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* מי מאחורי */
+.dark{background:var(--plum-deep);color:var(--on-dark)}
+.dark h2{color:var(--on-dark)}
+.dark p{color:var(--on-dark-muted)}
+.sig{font-family:var(--display);font-size:22px;color:var(--gold);margin-top:14px}
+
+/* ההצעה */
+.offer{background:var(--surface);border:2px solid var(--wine);border-radius:22px;padding:26px 20px;margin-top:26px;text-align:center}
+.offer .now{font-family:var(--display);font-size:clamp(34px,9vw,46px);font-weight:900;color:var(--wine);line-height:1.1}
+.offer ul{list-style:none;padding:0;margin:20px 0;text-align:start;display:grid;gap:8px}
+.offer li{display:flex;gap:10px}
+.offer li::before{content:"✓";color:var(--wa);font-weight:900;flex:none}
+.offer li.no::before{content:"✕";color:var(--muted)}
+.offer li.no{color:var(--muted)}
+.offer .btn-ghost{color:var(--wine);border-color:var(--line);margin-top:10px}
+.ph{background:#FFF3C4;color:#5A4500;border-radius:6px;padding:0 6px;font-size:.8em;font-weight:700;vertical-align:middle;white-space:nowrap;font-family:var(--body)}
+
+/* שאלות */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--wine);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px;border-radius:6px}
+details p{margin:0 0 14px;color:var(--muted)}
+
+footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:14px}
+.draft{max-width:680px;margin:0 auto 20px;background:#FFF3C4;color:#5A4500;border-radius:12px;padding:10px 14px;font-size:14px}
+
+/* פס דביק */
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .btn{min-height:48px;font-size:17px;flex:1;max-width:420px}
+.sticky small{color:var(--muted);line-height:1.3;font-size:13px}
+.sticky small b{color:var(--ink);font-size:16px;display:block}
+.sun{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* תאריכים וטופס */
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:22px}
+.date{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;min-height:44px;transition:border-color .15s,transform .15s}
+.date:hover{transform:translateY(-2px);border-color:var(--wine)}
+.date:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.date b{display:block;font-family:var(--display);font-size:30px;font-weight:900;color:var(--wine);line-height:1.1;white-space:nowrap}
+.date span{display:block;color:var(--muted);font-size:15px}
+.date em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;background:var(--sakura);color:var(--ink);border-radius:99px;padding:1px 10px}
+.date[aria-pressed="true"]{border-color:var(--wine);background:var(--sakura)}
+.form{background:var(--surface);border:2px solid var(--wine);border-radius:22px;padding:22px 18px;margin-top:22px;display:grid;gap:14px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.form input,.form select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.form input:focus,.form select:focus{outline:2px solid var(--wine);outline-offset:1px;border-color:var(--wine)}
+.form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--muted)}
+.form .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--wine)}
+.form button{border:0;cursor:pointer;font-family:inherit}
+.form button[disabled]{opacity:.6;cursor:wait}
+.msg{border-radius:14px;padding:14px 16px;font-weight:600}
+.msg.ok{background:#E3F4EA;color:#14532D}
+.msg.err{background:#FDECEC;color:#7F1D1D}
+.msg a{font-weight:800}
+.wa-alt{text-align:center;color:var(--muted);font-size:15px;margin:0}
+.wa-alt a{color:var(--wine);font-weight:700}
+/* שני מסלולים */
+.routes{display:grid;gap:14px;margin-top:22px}
+.route{border-radius:18px;padding:18px;border:1px solid var(--line);background:var(--bg)}
+.route h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.route h3 i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none}
+.route.sun h3 i{background:#FCE7B2}
+.route.cloud h3 i{background:#E3E7EF}
+.route ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.route li b{display:block}
+.route li span{color:var(--muted);font-size:15px}
+@media (min-width:640px){.routes{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.form .row{grid-template-columns:1fr}}
+
+/* פתיחה קולנועית: תמונות מתחלפות בזום איטי, כתוביות, פסי התקדמות כמו בסטורי */
+.cine{position:relative;height:100svh;min-height:560px;max-height:980px;color:#fff;overflow:hidden;background:var(--plum-deep);display:flex;flex-direction:column;justify-content:space-between}
+.stage{position:absolute;inset:0}
+.stage .fallback{position:absolute;inset:auto 0 32% 0;width:100%;height:auto;max-height:none;margin:0}
+#slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease;transform:scale(1.04)}
+.slide.on{opacity:1;animation:kb 3.6s ease-out both}
+@keyframes kb{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,18,.55) 0%,rgba(20,8,18,0) 22%,rgba(20,8,18,0) 42%,rgba(20,8,18,.82) 78%,rgba(20,8,18,.95) 100%)}
+.bars{position:relative;z-index:3;display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.bars i.run b{animation:fill var(--d,4.5s) linear forwards}
+@keyframes fill{to{width:100%}}
+.cine-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.mute{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.3);font-size:13px;letter-spacing:-2px}
+.mute:focus-visible{outline:3px solid var(--gold)}
+.cine-copy{position:relative;z-index:3;max-width:680px;width:100%;margin:auto auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.cine h1{font-size:clamp(38px,10vw,64px);font-weight:900;text-shadow:0 2px 24px rgba(0,0,0,.45);min-height:1.15em;margin-top:6px}
+.cap-sub{margin:8px 0 0;font-size:clamp(19px,5vw,24px);font-weight:700;color:#FBE7C2;text-shadow:0 2px 14px rgba(0,0,0,.5);min-height:1.5em}
+.txt-in{animation:txt .45s cubic-bezier(.2,.7,.2,1) both}
+.cap-sub.txt-in{animation-delay:.12s}
+@keyframes txt{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.cine .ctas{margin-top:22px}
+.cine .price{color:#F3DCE6}
+.cine .price b{color:#fff}
+.intro{padding-top:40px}
+.intro .lede{color:var(--muted);margin:0 0 18px}
+.intro .lede b{color:var(--ink)}
+.dark-ghost{color:var(--wine)!important;border-color:var(--line)!important}
+.stats{margin-top:28px}
+@media (min-width:900px){.cine{max-height:none}.cine-copy{margin-inline-start:6vw;margin-inline-end:auto}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.bars i.run b{animation:none;width:100%}}
+.slide video{width:100%;height:100%;object-fit:cover;object-position:50% center;display:block}
+.slide.vid.on{animation:none;transform:none}
+</style>
+
+</head>
+<body>
+
+<header class="cine" id="cine">
+  <div class="stage" aria-hidden="true">
+    <svg class="scene fallback" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="איור: הר פוג'י עם שלג בשחר, פגודה אדומה ואגם">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2E1A2D"/><stop offset=".45" stop-color="#6B3B66"/><stop offset=".75" stop-color="#B4506A"/><stop offset="1" stop-color="#E7A35A"/>
+      </linearGradient>
+      <linearGradient id="mt" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3A2440"/><stop offset=".5" stop-color="#4C2E52"/><stop offset=".5" stop-color="#2F1D33"/><stop offset="1" stop-color="#26172A"/>
+      </linearGradient>
+      <linearGradient id="snow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#FFF6F0"/><stop offset=".5" stop-color="#FBE3DA"/><stop offset=".5" stop-color="#D9C3D3"/><stop offset="1" stop-color="#BFA6BE"/>
+      </linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7A3E5E"/><stop offset="1" stop-color="#2E1A2D"/>
+      </linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".7"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="800" height="420" fill="url(#sky)"/>
+    <g class="sun"><circle cx="560" cy="150" r="120" fill="url(#glow)"/><circle cx="560" cy="150" r="46" fill="#F4C25B"/></g>
+    <g fill="#FBF2F6" opacity=".16"><circle cx="120" cy="60" r="1.6"/><circle cx="210" cy="34" r="1.2"/><circle cx="330" cy="70" r="1.4"/><circle cx="60" cy="130" r="1.1"/><circle cx="720" cy="48" r="1.5"/><circle cx="660" cy="22" r="1.1"/></g>
+    <path d="M150 300 L340 112 Q400 96 460 112 L650 300 Z" fill="url(#mt)"/>
+    <path d="M340 112 Q400 96 460 112 L512 164 L488 158 L470 176 L446 160 L420 182 L398 162 L376 180 L352 158 L322 172 L298 154 Z" fill="url(#snow)"/>
+    <path d="M0 300 Q90 250 190 278 Q260 240 330 290 L330 300 Z" fill="#3B2340"/>
+    <path d="M520 300 Q600 246 690 270 Q750 250 800 262 L800 300 Z" fill="#3B2340"/>
+    <g transform="translate(96 184)">
+      <path d="M0 116 Q60 40 150 70 Q170 80 190 116 Z" fill="#24142A"/>
+      <g fill="#8A2444"><rect x="88" y="24" width="8" height="72"/></g>
+      <g fill="#A12E52" stroke="#24142A" stroke-width="1.2">
+        <path d="M66 96 L118 96 L112 86 L72 86 Z"/><path d="M70 82 L114 82 L108 72 L76 72 Z"/><path d="M73 68 L111 68 L105 59 L79 59 Z"/><path d="M76 55 L108 55 L102 47 L82 47 Z"/><path d="M79 43 L105 43 L100 36 L84 36 Z"/>
+      </g>
+      <rect x="91" y="12" width="2" height="26" fill="#24142A"/>
+    </g>
+    <rect y="300" width="800" height="120" fill="url(#lake)"/>
+    <g opacity=".22" transform="matrix(1 0 0 -.55 0 465)">
+      <path d="M150 300 L340 112 Q400 96 460 112 L650 300 Z" fill="#D9C3D3"/>
+    </g>
+    <g stroke="#F4C25B" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M520 318 h80"/><path d="M500 334 h120"/><path d="M530 350 h60"/></g>
+    <rect y="398" width="800" height="22" fill="var(--plum-deep)"/>
+  </svg>
+    <div id="slides"></div>
+    <div class="shade"></div>
+  </div>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="cine-top"><span class="logo"><img src="data:image/png;base64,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" alt="ימאטו טרוול"></span><span style="display:flex;gap:8px"><button class="mute" id="snd" type="button" aria-label="הפעלת מוזיקה">🔇</button><button class="mute" id="pause" type="button" aria-label="עצירת המצגת">❚❚</button></span><audio id="bgm" src="img/music.mp3?v=3" loop preload="auto"></audio></div>
+  <div class="cine-copy">
+    <div class="eyebrow">יום טיול מטוקיו · הר פוג'י וחמשת האגמים</div>
+    <h1 id="cap" aria-live="polite">פוג'י ביישן.</h1>
+    <p class="cap-sub" id="capsub">אנחנו מכירים אותו היטב.</p>
+    <div class="ctas">
+      <a class="btn btn-buy" data-cta="hero" href="#register">לבחירת תאריך והרשמה</a>
+      <div class="price"><b>600 ₪ לאדם</b><span>כולל ארוחת צהריים · התשלום במטבע ין יפני</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="intro in">
+  <p class="lede"><b>יום שלם וקסום בפוג'י, עם מדריך ישראלי מקומי ואוטובוס צמוד, בקבוצה קטנה של עד 16 משתתפים.</b> יוצאים ב־7:30 משינג'וקו, לפני הפקקים ולפני ההמון, וחוזרים לטוקיו בערב. אם ההר גלוי, נגיע לתצפיות הכי טובות עליו. אם יש עננים, נגיע למקומות שיפים בדיוק באותה מידה.</p>
+  <a class="btn btn-ghost dark-ghost" data-cta="site" href="https://www.yamato-travel.com/fuji?utm_source=landing&amp;utm_medium=fuji_lp&amp;utm_campaign=fuji_spring_2027" target="_blank" rel="noopener">לכל פרטי הטיול באתר</a>
+</div>
+
+<div class="in">
+  <div class="stats" aria-label="היום במספרים">
+    <div class="stat"><b>7:30</b><span>יציאה משינג'וקו</span></div>
+    <div class="stat"><b>600 ₪</b><span>לאדם, כולל צהריים</span></div>
+    <div class="stat"><b>16</b><span>משתתפים לכל היותר</span></div>
+    <div class="stat"><b>עברית</b><span>מדריך ישראלי מקומי</span></div>
+  </div>
+</div>
+
+<section id="register">
+  <div class="in">
+    <div class="kicker">הסיורים הקרובים</div>
+    <h2>בחרו תאריך, ושמרו מקום</h2>
+    <p class="sub">הסיורים יוצאים בתאריכים קבועים, עם עד 16 משתתפים בכל סיור כדי לשמור על חוויה אישית. בחרו תאריך, השאירו פרטים, ונחזור אליכם בוואטסאפ לאישור.</p>
+    <div class="dates" id="dates" role="group" aria-label="תאריכי הסיור"></div>
+
+    <form class="form" id="form" novalidate>
+      <label>תאריך הסיור
+        <select id="f-date" required><option value="">בחרו תאריך</option></select>
+      </label>
+      <label>שם מלא
+        <input id="f-name" autocomplete="name" required>
+      </label>
+      <div class="row">
+        <label>טלפון לוואטסאפ
+          <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="972..." dir="ltr" required>
+        </label>
+        <label>כמה משתתפים
+          <input id="f-count" type="number" inputmode="numeric" min="1" max="16" value="2" required>
+        </label>
+      </div>
+      <label>אימייל (לא חובה)
+        <input id="f-mail" type="email" autocomplete="email" dir="ltr">
+      </label>
+      <label class="chk"><input id="f-ok" type="checkbox" required> <span>אני מאשר/ת את <a href="https://www.yamato-travel.com/privacy-policy" target="_blank" rel="noopener">מדיניות הפרטיות</a> של ימאטו טרוול</span></label>
+      <button class="btn btn-buy" type="submit" id="f-send">אני רוצה לצאת לסיור בפוג'י</button>
+      <div id="f-msg" role="status" aria-live="polite"></div>
+      <p class="wa-alt">מעדיפים לדבר? <a id="wa-direct" href="https://wa.me/819073781376" target="_blank" rel="noopener">כתבו לנו ישר בוואטסאפ</a></p>
+    </form>
+  </div>
+</section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="in">
+    <div class="kicker">למה לנסוע איתנו</div>
+    <h2>מי שמגיע לפוג'י בלי להכיר אותו, עלול לחזור מאוכזב</h2>
+    <p class="sub">ההר מסתתר בעננים לעתים קרובות. אצלנו המסלול בנוי מראש לשני מצבים, כך שהיום מלא ושווה בכל מזג אוויר.</p>
+    <ul class="whys">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><div><b>מדריך ישראלי שגר ביפן</b><p>מכיר את האזור לעומק, מסביר בעברית, ויודע לאן ללכת ומתי.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></span><div><b>אוטובוס צמוד לכל היום</b><p>בלי רכבות, בלי החלפות ובלי תורים לתחבורה. בלי עצירות מיותרות, רק המקומות שבאמת שווים.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18l6-12 6 12"/><path d="M9.5 11h5"/></svg></span><div><b>מסלול שזז לפי ההר</b><p>בבוקר בודקים את הראות, ובוחרים את המסלול שייתן לכם את היום הכי יפה.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 1.5-3.5 3-3.5s4 1 4 3.5"/></svg></span><div><b>קבוצה קטנה, עד 16 משתתפים</b><p>חוויה אישית ונעימה, בלי המון. מתאים לכל המשפחה, מילדים ועד סבא וסבתא.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="day">
+  <div class="in">
+    <div class="kicker">מסלול היום</div>
+    <h2>יום אחד, שני מסלולים, והשמיים בוחרים</h2>
+    <ol class="day">
+      <li><time>07:30</time><div><h3>יציאה מתחנת שינג'וקו</h3><p>נפגשים בשינג'וקו ויוצאים לכיוון ההר לפני הפקקים. בדרך בודקים את הראות ומחליטים איך נפתח את היום.</p></div></li>
+    </ol>
+    <div class="routes">
+      <div class="route sun">
+        <h3><i aria-hidden="true">☀</i>כשההר גלוי</h3>
+        <ul>
+          <li><b>פגודת צ'וריטו</b><span>הפגודה האדומה מול הפוג'י המושלג, אחת התמונות המוכרות של יפן. בבוקר מוקדם, לפני ההמון.</span></li>
+          <li><b>התחנה החמישית</b><span>הנקודה הגבוהה ביותר שאפשר להגיע אליה ברכב, 2,305 מטר על ההר.</span></li>
+          <li><b>פארק אוישי</b><span>פוג'י מעבר לאגם קוואגוצ'יקו, ופרחי העונה בחזית.</span></li>
+        </ul>
+      </div>
+      <div class="route cloud">
+        <h3><i aria-hidden="true">☁</i>כשיש עננים</h3>
+        <ul>
+          <li><b>אושינו האקאי</b><span>שמונה בריכות של מי שלג מההר, צלולים עד הקרקעית. אתר מורשת עולמית, יפה במיוחד ביום מעונן.</span></li>
+          <li><b>כפר סאייקו איאשי נו סאטו</b><span>כפר של בתים עם גגות קש תלולים. נכנסים, רואים איך חיו כאן, וקונים מלאכת יד מקומית.</span></li>
+          <li><b>אגמי הפוג'י</b><span>שבילים שקטים על שפת המים, שיפים בכל מזג אוויר.</span></li>
+        </ul>
+      </div>
+    </div>
+    <ol class="day" style="margin-top:26px">
+      <li><time style="font-size:17px">צהריים</time><div><h3>ארוחת הוטו, כלולה</h3><div class="jp">ほうとう</div><p>מנת הדגל של אזור פוג'י: מרק מיסו סמיך עם אטריות שטוחות בעבודת יד, ירקות עונתיים ודלעת. מתאימה גם לצמחוניים.</p><span class="tip"><b>אומרים באזור:</b> לא באת לפוג'י אם לא אכלת הוטו.</span></div></li>
+      <li><time style="font-size:17px">ערב</time><div><h3>חזרה לטוקיו</h3><p>עייפים, מרוצים, ועם הרבה תמונות של ההר.</p></div></li>
+    </ol>
+    <p class="note">המסלול כפוף לשינויים והתאמות בהתאם למזג האוויר, לפי שיקול דעתו של המדריך.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="in">
+    <div class="kicker">מי אנחנו</div>
+    <h2>ימאטו טרוול, חברת תיירות מקומית</h2>
+    <p>ימאטו טרוול היא חברת בוטיק שיושבת ביפן ומלווה מטיילים ישראלים. את היום בפוג'י בנינו כמו שהיינו לוקחים חברים טובים: בקצב נעים, עם המקומות הכי יפים, ועם תוכנית מוכנה גם ליום מעונן.</p>
+    <p class="sig">לירון, ימאטו טרוול</p>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="in">
+    <div class="kicker">מה כלול</div>
+    <h2>יום שלם בפוג'י, הכל מסודר</h2>
+    <div class="offer">
+      <div class="sub" style="margin:0">מחיר לאדם, כולל ארוחת צהריים</div><div class="now">600 ₪</div><div class="sub" style="margin:4px 0 0;font-size:.9em">התשלום במטבע מקומי (ין יפני), לפי השער ביום התשלום. שריון מקום בתשלום מקדמה.</div>
+      <ul>
+        <li>מדריך ישראלי דובר עברית לאורך כל היום</li>
+        <li>אוטובוס צמוד לכל היום, יציאה משינג'וקו וחזרה לטוקיו</li>
+        <li>ארוחת צהריים הוטו</li>
+        <li>מסלול לשני מצבים, לפי הראות של ההר</li>
+        <li>קבוצה קטנה, עד 16 משתתפים</li>
+      </ul>
+      <a class="btn btn-buy" data-cta="offer" href="#register">לבחירת תאריך</a>
+      <a class="btn btn-ghost" data-cta="site2" href="https://www.yamato-travel.com/fuji?utm_source=landing&amp;utm_medium=fuji_lp&amp;utm_campaign=fuji_spring_2027" target="_blank" rel="noopener">לעמוד הטיול באתר</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="in">
+    <h2 style="font-size:30px">שאלות נפוצות</h2>
+    <details><summary>מה קורה אם הר פוג'י מוסתר בעננים?</summary><p>פוג'י באמת מתחבא הרבה, ובדיוק בשביל זה הסיור בנוי כך. אם השמיים פתוחים ניקח אתכם לתצפיות הטובות ביותר על ההר, ואם יש עננים נתמקד במקומות שיפים בכל מזג אוויר כמו אושינו האקאי והאגמים. כך או כך היום מלא ושווה.</p></details>
+    <details><summary>באיזו שעה יוצאים ומתי חוזרים?</summary><p>יוצאים ב־7:30 בבוקר מתחנת שינג'וקו, וחוזרים לטוקיו בערב. נוסעים כל היום באוטובוס צמוד עם המדריך.</p></details>
+    <details><summary>האם ארוחת הצהריים כלולה?</summary><p>כן. אוכלים הוטו, מרק חם וסמיך עם אטריות בעבודת יד וירקות עונתיים. המנה מתאימה גם לצמחוניים.</p></details>
+    <details><summary>האם הסיור מתאים למשפחות וילדים?</summary><p>בהחלט. האוטובוס נוח ואין טיפוסים קשים, רק תצפיות ועצירות יפות. מתאים לכל הגילאים.</p></details>
+    <details><summary>מתי הסיור יוצא בוודאות?</summary><p>הסיור יוצא כשנרשמים אליו לפחות 10 משתתפים. אם בתאריך שבחרתם עוד לא הגענו לזה, נעדכן אתכם מראש.</p></details>
+    <details><summary>מה קורה אחרי שנרשמים?</summary><p>נחזור אליכם בוואטסאפ, נאשר שיש מקום בתאריך שבחרתם ונשלח את כל הפרטים להמשך. המקום משוריין לאחר תשלום מקדמה.</p></details>
+    <details><summary>באיזה מטבע משלמים?</summary><p>המחיר מוצג בשקלים לנוחותכם, והתשלום עצמו במטבע מקומי, ין יפני, לפי השער ביום התשלום. את המקדמה משלמים מראש לשריון המקום, ואת היתרה לפי הפרטים שנשלח לכם.</p></details>
+    <details><summary>מה ללבוש באביב?</summary><p>שכבות ונעליים נוחות. ליד ההר קר יותר מאשר בטוקיו, ובתחנה החמישית הרבה יותר, אז כדאי לקחת מעיל.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="in">ימאטו טרוול · יפן, בעברית<br><a href="https://www.yamato-travel.com/">yamato-travel.com</a></div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <small><b>600 ₪ לאדם</b>כולל ארוחת צהריים</small>
+  <a class="btn btn-buy" data-cta="sticky" href="#register">לבחירת תאריך</a>
+</div>
+
+<script>
+{
+  // הגדרות: מזהה הלקוח של האתר בוויקס (Wix) מאפשר לשמור הרשמות ישר במאגר "הרשמות לטיולים"
+  const CLIENT_ID = '523d048b-2496-4bb0-ac03-43f6d7a87449';
+  const COLLECTION = '8dbc0a2bfi9dbfdbldh';
+  const TRIP = "יום טיול בפוג'י";
+  const WA = '819073781376';
+  const DATES = [
+    {v:'11.4.2027', d:'11.4', w:'יום ראשון', tag:'עונת הדובדבן'},
+    {v:'16.4.2027', d:'16.4', w:'יום שישי', tag:'עונת הדובדבן'},
+    {v:'9.5.2027', d:'9.5', w:'יום ראשון', tag:'אביב'},
+    {v:'10.5.2027', d:'10.5', w:'יום שני', tag:'אביב'},
+    {v:'11.5.2027', d:'11.5', w:'יום שלישי', tag:'אביב'}
+  ];
+  const $ = id => document.getElementById(id);
+
+  // פתיחה קולנועית
+  const W='https://static.wixstatic.com/media/';
+  const SL=[
+    {v:'img/fuji.mp4', poster:'img/fuji-poster.jpg', d:8000, t:"פוג'י ביישן.", s:'הוא מסתתר בעננים לעתים קרובות.'},
+    {id:'23cef1_a3f5cf12da354a6c93d7b1bc9b962d54~mv2.jpeg', f:'s1.jpg', t:'אנחנו מכירים אותו היטב.', s:'ויודעים לאן ללכת, ומתי.'},
+    {id:'23cef1_82de8227da2547f493853eac3ea09d23~mv2.jpeg', f:'s2.jpg', t:"אביב 2027 בפוג'י", s:'5 תאריכים בלבד, באפריל ובמאי'},
+    {id:'23cef1_ee1bc904a40e472aa0fa94ab8efc842c~mv2.jpeg', f:'s3.jpg', t:'מדריך ישראלי מקומי', s:'קבוצה קטנה ואוטובוס צמוד'},
+    {id:'23cef1_a759d32d1ad34ceb806f79c8922b8efb~mv2.jpeg', f:'s4.jpg', t:'גם ביום מעונן', s:'יש לנו מסלול שיפה בדיוק באותה מידה'},
+    {v:'img/lake.mp4', poster:'img/lake-poster.jpg', d:4800, t:'יום שלם וקסום', s:'600 ₪ לאדם, כולל ארוחת צהריים'}
+  ];
+  const DUR=3000, slides=$('slides'), bars=$('bars'), cap=$('cap'), capsub=$('capsub'), cine=$('cine');
+  const dims=()=>{const r=Math.min(devicePixelRatio||1,2);return [Math.min(1920,Math.round(cine.clientWidth*r)),Math.min(1920,Math.round(cine.clientHeight*r))]};
+  const [iw,ih]=dims();
+  slides.innerHTML=SL.map((x,i)=>x.v?`<div class="slide vid" data-i="${i}"><video muted playsinline preload="auto" poster="${x.poster}" src="${x.v}"></video></div>`:`<div class="slide" data-i="${i}"></div>`).join('');
+  bars.innerHTML=SL.map(()=>'<i><b></b></i>').join('');
+  
+  const els=[...slides.children], bs=[...bars.children];
+  bs.forEach((b,k)=>b.style.setProperty('--d',(SL[k].d||DUR)+'ms'));
+  const load=i=>{const el=els[i];if(el.dataset.ok||SL[i].v)return;el.dataset.ok=1;const u=`${W}${SL[i].id}/v1/fill/w_${iw},h_${ih},al_c,q_80,enc_auto/fuji.jpg`;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`};im.src=u};
+  let cur=-1, timer=null, paused=false;
+  const goTo=i=>{
+    cur=i%SL.length; load(cur); load((cur+1)%SL.length);
+    els.forEach((e,k)=>e.classList.toggle('on',k===cur));
+    els.forEach((e,k)=>{const v=e.querySelector('video');if(!v)return;if(k===cur){try{v.currentTime=0}catch(_){};const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()});
+    bs.forEach((b,k)=>{b.className=k<cur?'done':'';});
+    void bars.offsetWidth; bs[cur].className='run';
+    cap.textContent=SL[cur].t; capsub.textContent=SL[cur].s;
+    [cap,capsub].forEach(n=>{n.classList.remove('txt-in');void n.offsetWidth;n.classList.add('txt-in')});
+  };
+  const loop=()=>{clearTimeout(timer);if(!paused)timer=setTimeout(()=>{goTo(cur+1);loop()},SL[cur].d||DUR)};
+  SL.forEach((x,i)=>load(i)); goTo(0); loop();
+  const bgm=$('bgm'),snd=$('snd');let mOn=false,mUser=false;bgm.volume=.55;
+  const setM=on=>{mOn=on;snd.textContent=on?'🔊':'🔇';snd.setAttribute('aria-label',on?'השתקת מוזיקה':'הפעלת מוזיקה');on?bgm.play().catch(()=>{mOn=false;snd.textContent='🔇'}):bgm.pause()};
+  bgm.play().then(()=>setM(true)).catch(()=>{});
+  const first=()=>{if(!mUser&&!mOn&&!paused)setM(true);['pointerdown','touchstart','keydown'].forEach(t=>removeEventListener(t,first,true))};
+  ['pointerdown','touchstart','keydown'].forEach(t=>addEventListener(t,first,true));
+  snd.addEventListener('click',e=>{e.stopPropagation();mUser=true;setM(!mOn)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(mOn)bgm.play().catch(()=>{})});
+  $('pause').addEventListener('click',e=>{paused=!paused;if(mOn){paused?bgm.pause():bgm.play().catch(()=>{})}{const v=els[cur].querySelector('video');if(v){paused?v.pause():v.play().catch(()=>{})}}e.currentTarget.textContent=paused?'▶':'❚❚';e.currentTarget.setAttribute('aria-label',paused?'המשך המצגת':'עצירת המצגת');bs[cur].style.animationPlayState=paused?'paused':'running';if(bs[cur].firstChild)bs[cur].firstChild.style.animationPlayState=paused?'paused':'running';loop()});
+  cine.addEventListener('click',e=>{if(e.target.closest('a,button'))return;goTo(cur+1);loop()});
+  const box = $('dates'), sel = $('f-date'), form = $('form'), msg = $('f-msg'), send = $('f-send');
+
+  box.innerHTML = DATES.map(x => `<button type="button" class="date" aria-pressed="false" data-v="${x.v}"><b>${x.d}</b><span>${x.w}</span><em>${x.tag}</em></button>`).join('');
+  sel.innerHTML += DATES.map(x => `<option value="${x.v}">${x.d} · ${x.w}</option>`).join('');
+
+  const pick = v => {
+    sel.value = v;
+    box.querySelectorAll('.date').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    updWa();
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.date'); if (!b) return;
+    pick(b.dataset.v);
+    $('f-name').focus({preventScroll:true});
+    form.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  });
+  sel.addEventListener('change', () => pick(sel.value));
+
+  const waText = () => {
+    const n = $('f-name').value.trim(), c = $('f-count').value, d = sel.value;
+    return `שלום, אשמח להירשם ליום טיול בפוג'י` + (d ? ` בתאריך ${d}` : '') + (c ? `, ${c} משתתפים` : '') + (n ? `. שמי ${n}` : '');
+  };
+  const waLink = () => `https://wa.me/${WA}?text=${encodeURIComponent(waText())}`;
+  const updWa = () => { $('wa-direct').href = waLink(); };
+  form.addEventListener('input', updWa);
+  updWa();
+
+  const show = (cls, html) => { msg.className = 'msg ' + cls; msg.innerHTML = html; };
+
+  async function save(data) {
+    const t = await fetch('https://www.wixapis.com/oauth2/token', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({clientId: CLIENT_ID, grantType:'anonymous'})
+    });
+    if (!t.ok) throw new Error('token ' + t.status);
+    const tok = (await t.json()).access_token;
+    const r = await fetch('https://www.wixapis.com/wix-data/v2/items', {
+      method:'POST', headers:{'Content-Type':'application/json', 'Authorization': tok},
+      body: JSON.stringify({dataCollectionId: COLLECTION, dataItem: {data}})
+    });
+    if (!r.ok) throw new Error('insert ' + r.status);
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('f-name').value.trim(), phone = $('f-phone').value.trim(), count = parseInt($('f-count').value, 10), mail = $('f-mail').value.trim(), date = sel.value;
+    if (!date) return show('err', 'בחרו תאריך לסיור.');
+    if (!name) return show('err', 'כתבו את השם שלכם.');
+    if (phone.replace(/\D/g,'').length < 8) return show('err', 'כתבו מספר טלפון לוואטסאפ.');
+    if (!(count >= 1)) return show('err', 'כמה משתתפים תהיו?');
+    if (!$('f-ok').checked) return show('err', 'צריך לאשר את מדיניות הפרטיות.');
+    if (window.fbq) fbq('track', 'Lead', {content_name:'Fuji Day Tour', date});
+    if (CLIENT_ID.indexOf('WIX_') === 0) {
+      return show('ok', `כמעט סיימנו. <a href="${waLink()}" target="_blank" rel="noopener">לחצו כאן לשליחת ההרשמה בוואטסאפ</a>`);
+    }
+    send.disabled = true; send.textContent = 'שולחים...';
+    try {
+      await save({title: name, text: phone, text1: mail, number: count, text2: TRIP, text3: date});
+      form.querySelectorAll('input:not([type=checkbox]),select').forEach(i => { if (i.id !== 'f-count') i.value = ''; });
+      show('ok', `תודה ${name.replace(/[<>&"']/g,'')}! קיבלנו את ההרשמה לתאריך ${date}. נחזור אליכם בוואטסאפ בהקדם.`);
+    } catch (err) {
+      show('err', `משהו השתבש בשליחה. <a href="${waLink()}" target="_blank" rel="noopener">שלחו לנו את ההרשמה בוואטסאפ</a> ונטפל בה מיד.`);
+    } finally {
+      send.disabled = false; send.textContent = "אני רוצה לצאת לסיור בפוג'י";
+    }
+  });
+
+  // פס ההרשמה מופיע אחרי שגוללים מעבר לכפתורים בראש הדף
+  const s = $('sticky'), h = document.querySelector('.ctas'), reg = $('register');
+  const chk = () => { const r = h.getBoundingClientRect(), g = reg.getBoundingClientRect(); s.classList.toggle('on', r.bottom < 0 && !(g.top < innerHeight && g.bottom > 0)); };
+  addEventListener('scroll', chk, {passive:true}); chk();
+  document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'FujiCTA', {place: a.dataset.cta}); }));
+}
+</script>
+</body>
+</html>
