@@ -481,8 +481,8 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
   const bgm=$('bgm'),snd=$('snd');let mOn=false,mUser=false;bgm.volume=.55;
   const setM=on=>{mOn=on;snd.textContent=on?'🔊':'🔇';snd.setAttribute('aria-label',on?'השתקת מוזיקה':'הפעלת מוזיקה');on?bgm.play().catch(()=>{mOn=false;snd.textContent='🔇'}):bgm.pause()};
   bgm.play().then(()=>setM(true)).catch(()=>{});
-  const first=()=>{if(!mUser&&!mOn&&!paused)setM(true);['pointerdown','touchstart','keydown'].forEach(t=>removeEventListener(t,first,true))};
-  ['pointerdown','touchstart','keydown'].forEach(t=>addEventListener(t,first,true));
+  const first=()=>{if(!mUser&&!mOn&&!paused)setM(true);['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>removeEventListener(t,first,true))};
+  ['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,first,true));
   snd.addEventListener('click',e=>{e.stopPropagation();mUser=true;setM(!mOn)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(mOn)bgm.play().catch(()=>{})});
   $('pause').addEventListener('click',e=>{paused=!paused;if(mOn){paused?bgm.pause():bgm.play().catch(()=>{})}{const v=els[cur].querySelector('video');if(v){paused?v.pause():v.play().catch(()=>{})}}e.currentTarget.textContent=paused?'▶':'❚❚';e.currentTarget.setAttribute('aria-label',paused?'המשך המצגת':'עצירת המצגת');bs[cur].style.animationPlayState=paused?'paused':'running';if(bs[cur].firstChild)bs[cur].firstChild.style.animationPlayState=paused?'paused':'running';loop()});
