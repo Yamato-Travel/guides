@@ -153,6 +153,7 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
 @keyframes rise{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* תאריכים וטופס */
+.other-date{margin:12px 0 0;text-align:center}.other-date button{all:unset;cursor:pointer;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:44px}
 .dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:22px}
 .date{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;min-height:44px;transition:border-color .15s,transform .15s}
 .date:hover{transform:translateY(-2px);border-color:var(--wine)}
@@ -438,6 +439,7 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
   const COLLECTION = '8dbc0a2bfi9dbfdbldh';
   const TRIP = "יום טיול בפוג'י";
   const WA = '819073781376';
+  const OTHER = 'תאריך אחר בעונת הפריחה';
   const DATES = [
     {v:'11.4.2027', d:'11.4', w:'יום ראשון', tag:'עונת הדובדבן'},
     {v:'16.4.2027', d:'16.4', w:'יום שישי', tag:'עונת הדובדבן'},
@@ -490,7 +492,9 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
   const box = $('dates'), sel = $('f-date'), form = $('form'), msg = $('f-msg'), send = $('f-send');
 
   box.innerHTML = DATES.map(x => `<button type="button" class="date" aria-pressed="false" data-v="${x.v}"><b>${x.d}</b><span>${x.w}</span><em>${x.tag}</em></button>`).join('');
-  sel.innerHTML += DATES.map(x => `<option value="${x.v}">${x.d} · ${x.w}</option>`).join('');
+  sel.innerHTML += DATES.map(x => `<option value="${x.v}">${x.d} · ${x.w}</option>`).join('') + `<option value="${OTHER}">${OTHER}</option>`;
+  box.insertAdjacentHTML('afterend', `<p class="other-date"><button type="button" id="other-date">התאריכים לא מתאימים? מעוניינים בתאריך אחר בעונת הפריחה</button></p>`);
+  $('other-date').addEventListener('click', () => { pick(OTHER); $('f-name').focus({preventScroll:true}); form.scrollIntoView({behavior:'smooth', block:'start'}); });
 
   const pick = v => {
     sel.value = v;
@@ -507,7 +511,7 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
 
   const waText = () => {
     const n = $('f-name').value.trim(), c = $('f-count').value, d = sel.value;
-    return `שלום, אשמח להירשם ליום טיול בפוג'י` + (d ? ` בתאריך ${d}` : '') + (c ? `, ${c} משתתפים` : '') + (n ? `. שמי ${n}` : '');
+    return `שלום, אשמח להירשם ליום טיול בפוג'י` + (d === OTHER ? `, בתאריך אחר בעונת הפריחה` : d ? ` בתאריך ${d}` : '') + (c ? `, ${c} משתתפים` : '') + (n ? `. שמי ${n}` : '');
   };
   const waLink = () => `https://wa.me/${WA}?text=${encodeURIComponent(waText())}`;
   const updWa = () => { $('wa-direct').href = waLink(); };
@@ -546,7 +550,7 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
     try {
       await save({title: name, text: phone, text1: mail, number: count, text2: TRIP, text3: date});
       form.querySelectorAll('input:not([type=checkbox]),select').forEach(i => { if (i.id !== 'f-count') i.value = ''; });
-      show('ok', `תודה ${name.replace(/[<>&"']/g,'')}! קיבלנו את ההרשמה לתאריך ${date}. נחזור אליכם בוואטסאפ בהקדם.`);
+      show('ok', date === OTHER ? `תודה ${name.replace(/[<>&"']/g,'')}! רשמנו שאתם מעוניינים בתאריך נוסף בעונת הפריחה. נעדכן אתכם בוואטסאפ כשייפתח.` : `תודה ${name.replace(/[<>&"']/g,'')}! קיבלנו את ההרשמה לתאריך ${date}. נחזור אליכם בוואטסאפ בהקדם.`);
     } catch (err) {
       show('err', `משהו השתבש בשליחה. <a href="${waLink()}" target="_blank" rel="noopener">שלחו לנו את ההרשמה בוואטסאפ</a> ונטפל בה מיד.`);
     } finally {
