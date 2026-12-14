@@ -178,7 +178,7 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
     <h1>תפסיקו לחפש. <em>תתחילו לטייל ביפן.</em></h1>
     <p class="lede"><b style="color:var(--on-dark)">המדריך שלכם ליפן, בתוך הטלפון.</b> כ־2,000 מקומות שבחרנו בעצמנו, כל אחד עם הסבר בעברית, טיפ אישי וקישור ישיר לניווט.</p>
 
-    <div class="video" id="video"><video src="https://video.wixstatic.com/video/23cef1_7bab7a2a0be0480a9a5777176b424130/720p/mp4/file.mp4" poster="https://static.wixstatic.com/media/23cef1_7bab7a2a0be0480a9a5777176b424130f000.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
+    <div class="video" id="video"><video id="vid" src="img/page-video.mp4" poster="img/page-poster.jpg" autoplay muted loop playsinline controls preload="auto" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
 
     <div class="ctas">
       <a class="btn btn-buy" data-cta="hero" href="https://www.yamato-travel.com/_paylink/xU41ql6a7yO-" target="_blank" rel="noopener">לרכישת המפות</a>
@@ -326,5 +326,12 @@ footer{padding-block:30px 110px;text-align:center;color:var(--muted);font-size:1
 })();
 </script>
 
+<script>
+(function(){var v=document.getElementById('vid');if(!v)return;var done=false;
+function on(e){if(done)return;if(e&&e.target===v)return;done=true;try{v.muted=false;v.volume=1;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,on,true)});}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,on,{capture:true,passive:true})});
+v.addEventListener('volumechange',function(){done=true});})();
+</script>
 </body>
 </html>
